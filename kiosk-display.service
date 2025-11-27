@@ -1,0 +1,16 @@
+[Unit]
+Description=Kiosk Frontend Display (Firefox)
+After=network.target graphical.target
+Wants=kiosk-backend.service
+
+[Service]
+Type=simple
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=%h/.Xauthority
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/firefox --kiosk --private-window http://localhost:5000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

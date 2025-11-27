@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiosk Settings</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .items-list {
+            margin-bottom: 20px;
+        }
+
+        .item {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-icon {
+            font-size: 24px;
+            min-width: 30px;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-url {
+            font-size: 14px;
+            color: #495057;
+            word-break: break-all;
+            margin-bottom: 8px;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-controls label {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .item-controls input[type="number"] {
+            width: 80px;
+            padding: 5px 8px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .item-controls span {
+            font-size: 12px;
+            color: #6c757d;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .add-form {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <div class="header">
+                <h1>⚙️ Kiosk Settings</h1>
+                <p>Manage your kiosk display content and timing</p>
+            </div>
+
+            <div class="content">
+                <div id="message" class="message" :class="messageType">{{ message }}</div>
+
+                <!-- URLs Section -->
+                <div class="section">
+                    <h2 class="section-title">🌐 Web Pages</h2>
+                    
+                    <div class="add-form">
+                        <h3 style="margin-bottom: 15px; color: #495057;">Add New URL</h3>
+                        <div class="form-group">
+                            <label>URL</label>
+                            <input type="text" v-model="newUrl" placeholder="https://example.com or /proxy_pages/page.html">
+                        </div>
+                        <div class="form-group">
+                            <label>Display Time (seconds)</label>
+                            <input type="number" v-model.number="newUrlTime" min="1" placeholder="10">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" v-model="newUrlProxy" style="width: auto; cursor: pointer;">
+                                <span>Use proxy (for sites that block iframe embedding)</span>
+                            </label>
+                        </div>
+                        <button class="btn btn-primary" @click="addUrl">➕ Add URL</button>
+                    </div>
+
+                    <div class="items-list">
+                        <div v-if="config.urls && config.urls.length > 0">
+                            <div v-for="(item, index) in config.urls" :key="'url-' + index" class="item">
+                                <div class="item-icon">{{ item.proxy ? '🔒' : '🌐' }}</div>
+                                <div class="item-content">
+                                    <div class="item-url">{{ item.url }} <span v-if="item.proxy" style="color: #667eea; font-size: 12px;">(via proxy)</span></div>
+                                    <div class="item-controls">
+                                        <label>Display time:</label>
+                                        <input type="number" v-model.number="item.duration" min="1">
+                                        <span>seconds</span>
+                                        <label style="margin-left: 15px; display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                            <input type="checkbox" v-model="item.proxy" style="cursor: pointer;">
+                                            <span style="font-size: 12px;">Proxy</span>
+                                        </label>
+                                        <label style="margin-left: 15px; display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                            <input type="checkbox" v-model="item.splitScreen" style="cursor: pointer;">
+                                            <span style="font-size: 12px;">📱 Split Screen</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-danger" @click="removeUrl(index)">🗑️ Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div v-else class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <p>No URLs added yet. Add one above!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Media Section -->
+                <div class="section">
+                    <h2 class="section-title">🖼️ Media Files</h2>
+                    
+                    <!-- Available Media Files -->
+                    <div v-if="availableMedia.length > 0" style="background: #e7f3ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #b3d9ff;">
+                        <h3 style="margin-bottom: 10px; color: #495057; font-size: 16px;">📂 Available Media Files</h3>
+                        <p style="margin-bottom: 10px; color: #6c757d; font-size: 14px;">Click to add to rotation:</p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <button 
+                                v-for="file in availableMedia" 
+                                :key="file.path"
+                                @click="quickAddMedia(file.path)"
+                                class="btn btn-sm"
+                                style="background: #fff; color: #495057; border: 1px solid #ced4da; padding: 6px 12px; font-size: 13px;"
+                                :title="'Size: ' + formatFileSize(file.size)">
+                                📄 {{ file.name }}
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="add-form">
+                        <h3 style="margin-bottom: 15px; color: #495057;">Add New Media</h3>
+                        <div class="form-group">
+                            <label>Media Path</label>
+                            <input type="text" v-model="newMedia" placeholder="/media/image.png">
+                        </div>
+                        <div class="form-group">
+                            <label>Display Time (seconds)</label>
+                            <input type="number" v-model.number="newMediaTime" min="1" placeholder="10">
+                        </div>
+                        <button class="btn btn-primary" @click="addMedia">➕ Add Media</button>
+                    </div>
+
+                    <div class="items-list">
+                        <div v-if="config.media && config.media.length > 0">
+                            <div v-for="(item, index) in config.media" :key="'media-' + index" class="item">
+                                <div class="item-icon">🖼️</div>
+                                <div class="item-content">
+                                    <div class="item-url">{{ item.url }}</div>
+                                    <div class="item-controls">
+                                        <label>Display time:</label>
+                                        <input type="number" v-model.number="item.duration" min="1">
+                                        <span>seconds</span>
+                                        <label style="margin-left: 15px; display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                                            <input type="checkbox" v-model="item.splitScreen" style="cursor: pointer;">
+                                            <span style="font-size: 12px;">📱 Split Screen</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="item-actions">
+                                    <button class="btn btn-danger" @click="removeMedia(index)">🗑️ Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div v-else class="empty-state">
+                            <div class="empty-state-icon">📭</div>
+                            <p>No media files added yet. Add one above!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Content (Sidebar) Section -->
+                <div class="section">
+                    <h2 class="section-title">📱 Secondary Content (Split Screen Sidebar)</h2>
+                    <p style="margin-bottom: 15px; color: #6c757d;">When split screen is enabled for a page, this content will appear on the right side (1/3 width)</p>
+                    
+                    <div class="add-form">
+                        <div class="form-group">
+                            <label>Secondary Content URL</label>
+                            <input type="text" v-model="config.secondary.url" placeholder="https://example.com or /proxy_pages/page.html">
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" v-model="config.secondary.proxy" style="width: auto; cursor: pointer;">
+                                <span>Use proxy for secondary content</span>
+                            </label>
+                        </div>
+                        <div v-if="config.secondary.url" style="padding: 15px; background: #d4edda; border: 1px solid #c3e6cb; border-radius: 5px; color: #155724;">
+                            <strong>✓ Secondary content configured:</strong> {{ config.secondary.url }}
+                            <span v-if="config.secondary.proxy" style="color: #0c5460;"> (via proxy)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Display Options Section -->
+                <div class="section">
+                    <h2 class="section-title">🎨 Display Options</h2>
+                    
+                    <div class="add-form">
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" v-model="config.showControls" style="width: auto; cursor: pointer;">
+                                <span>Show bottom navigation controls (Previous, Play/Pause, Next)</span>
+                            </label>
+                            <small style="display: block; margin-top: 5px; color: #6c757d;">
+                                When unchecked, the navigation controls will be hidden for a cleaner kiosk display
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="actions">
+                    <button class="btn btn-success btn-lg" @click="saveConfig" style="padding: 12px 30px; font-size: 16px;">💾 Save Changes</button>
+                    <button class="btn btn-secondary btn-lg" @click="goBack" style="padding: 12px 30px; font-size: 16px;">← Back to Kiosk</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    config: {
+                        urls: [],
+                        media: [],
+                        secondary: { url: '', proxy: false },
+                        showControls: false,
+                        port: 5000
+                    },
+                    newUrl: '',
+                    newUrlTime: 10,
+                    newUrlProxy: false,
+                    newMedia: '',
+                    newMediaTime: 10,
+                    availableMedia: [],
+                    message: '',
+                    messageType: ''
+                };
+            },
+            async mounted() {
+                await this.loadConfig();
+                await this.loadAvailableMedia();
+            },
+            methods: {
+                async loadAvailableMedia() {
+                    try {
+                        const response = await fetch('/api/media/list');
+                        const data = await response.json();
+                        this.availableMedia = data.files || [];
+                    } catch (error) {
+                        console.error('Failed to load available media:', error);
+                    }
+                },
+                formatFileSize(bytes) {
+                    if (bytes < 1024) return bytes + ' B';
+                    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+                    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+                },
+                quickAddMedia(path) {
+                    // Check if already added
+                    const alreadyAdded = this.config.media.some(m => m.url === path);
+                    if (alreadyAdded) {
+                        this.showMessage('Media file already added to rotation', 'error');
+                        return;
+                    }
+                    this.config.media.push({
+                        url: path,
+                        duration: 10
+                    });
+                    this.showMessage('Media added successfully', 'success');
+                },
+                async loadConfig() {
+                    try {
+                        const response = await fetch('/api/config');
+                        const data = await response.json();
+                        
+                        // Convert old format to new format if needed
+                        this.config = {
+                            urls: [],
+                            media: [],
+                            secondary: data.secondary || { url: '', proxy: false },
+                            showControls: data.showControls !== undefined ? data.showControls : false,
+                            port: data.port || 5000
+                        };
+
+                        if (Array.isArray(data.urls)) {
+                            this.config.urls = data.urls.map(url => {
+                                if (typeof url === 'string') {
+                                    return { url: url, duration: 10, splitScreen: false };
+                                }
+                                // Ensure splitScreen property exists
+                                if (!url.hasOwnProperty('splitScreen')) {
+                                    url.splitScreen = false;
+                                }
+                                return url;
+                            });
+                        }
+
+                        if (Array.isArray(data.media)) {
+                            this.config.media = data.media.map(media => {
+                                if (typeof media === 'string') {
+                                    return { url: media, duration: 10, splitScreen: false };
+                                }
+                                // Ensure splitScreen property exists
+                                if (!media.hasOwnProperty('splitScreen')) {
+                                    media.splitScreen = false;
+                                }
+                                return media;
+                            });
+                        }
+
+                        this.showMessage('Configuration loaded successfully', 'success');
+                    } catch (error) {
+                        console.error('Failed to load config:', error);
+                        this.showMessage('Failed to load configuration', 'error');
+                    }
+                },
+                addUrl() {
+                    if (!this.newUrl.trim()) {
+                        this.showMessage('Please enter a URL', 'error');
+                        return;
+                    }
+                    const urlObj = {
+                        url: this.newUrl.trim(),
+                        duration: this.newUrlTime || 10
+                    };
+                    if (this.newUrlProxy) {
+                        urlObj.proxy = true;
+                    }
+                    this.config.urls.push(urlObj);
+                    this.newUrl = '';
+                    this.newUrlTime = 10;
+                    this.newUrlProxy = false;
+                    this.showMessage('URL added successfully', 'success');
+                },
+                removeUrl(index) {
+                    this.config.urls.splice(index, 1);
+                    this.showMessage('URL removed', 'success');
+                },
+                addMedia() {
+                    if (!this.newMedia.trim()) {
+                        this.showMessage('Please enter a media path', 'error');
+                        return;
+                    }
+                    this.config.media.push({
+                        url: this.newMedia.trim(),
+                        duration: this.newMediaTime || 10
+                    });
+                    this.newMedia = '';
+                    this.newMediaTime = 10;
+                    this.showMessage('Media added successfully', 'success');
+                },
+                removeMedia(index) {
+                    this.config.media.splice(index, 1);
+                    this.showMessage('Media removed', 'success');
+                },
+                async saveConfig() {
+                    try {
+                        const response = await fetch('/api/config', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(this.config)
+                        });
+
+                        if (response.ok) {
+                            this.showMessage('Configuration saved successfully! Changes will take effect on next rotation.', 'success');
+                        } else {
+                            throw new Error('Failed to save configuration');
+                        }
+                    } catch (error) {
+                        console.error('Failed to save config:', error);
+                        this.showMessage('Failed to save configuration', 'error');
+                    }
+                },
+                goBack() {
+                    window.location.href = '/';
+                },
+                showMessage(text, type) {
+                    this.message = text;
+                    this.messageType = type;
+                    setTimeout(() => {
+                        this.message = '';
+                        this.messageType = '';
+                    }, 5000);
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

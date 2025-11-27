@@ -1,0 +1,45 @@
+{
+  "media": [
+    {
+      "duration": 5,
+      "splitScreen": false,
+      "url": "/media/test-image.png"
+    }
+  ],
+  "port": 5000,
+  "secondary": {
+    "proxy": false,
+    "url": "https://tavla.entur.no/DOAmNWiCftI4yRzorPSW"
+  },
+  "showControls": true,
+  "urls": [
+    {
+      "duration": 15,
+      "proxy": false,
+      "splitScreen": true,
+      "url": "/proxy_pages/windy.html"
+    },
+    {
+      "duration": 5,
+      "proxy": true,
+      "splitScreen": true,
+      "url": "https://grafana.com/"
+    },
+    {
+      "duration": 5,
+      "proxy": true,
+      "splitScreen": true,
+      "url": "https://www.nrk.no/"
+    },
+    {
+      "duration": 10,
+      "splitScreen": false,
+      "url": "https://tavla.entur.no/mqNbg1qztRGepnx5axtf"
+    },
+    {
+      "duration": 10,
+      "splitScreen": false,
+      "url": "https://tavla.entur.no/DOAmNWiCftI4yRzorPSW"
+    }
+  ]
+}

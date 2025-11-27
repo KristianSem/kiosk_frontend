@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxy Page</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+        iframe {
+            border: none;
+            width: 100vw;
+            height: 100vh;
+        }
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">Loading...</div>
+    <iframe id="proxy-frame" frameborder="0" allowfullscreen></iframe>
+    
+    <script>
+        // Get URL parameter from query string
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetUrl = urlParams.get('url');
+        
+        if (targetUrl) {
+            const iframe = document.getElementById('proxy-frame');
+            iframe.src = '/api/proxy?url=' + encodeURIComponent(targetUrl);
+            
+            iframe.onload = function() {
+                document.getElementById('loading').style.display = 'none';
+            };
+        } else {
+            document.getElementById('loading').innerHTML = 'Error: No URL specified<br><small>Use ?url=https://example.com</small>';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=/api/proxy?url=https://grafana.com/">
+    <title>Grafana</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background: #1f1f1f;
+        }
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        <div style="font-size: 24px; margin-bottom: 10px;">⏳</div>
+        <div>Loading Grafana...</div>
+    </div>
+    <script>
+        // Redirect to proxied version
+        window.location.href = '/api/proxy?url=https://grafana.com/';
+    </script>
+</body>
+</html>
